@@ -8,7 +8,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.config import SERVICE_NAME, SERVICE_VERSION, get_settings
+from app.core.config import (
+    PROJECT_ROOT,
+    SERVICE_NAME,
+    SERVICE_VERSION,
+    get_settings,
+)
 from app.core.database import engine
 from app.core.responses import UTF8JSONResponse
 from app.routers import alertas, health
@@ -77,7 +82,7 @@ def create_app() -> FastAPI:
     app.include_router(alertas.router, prefix="/api/v1")
 
     @app.get(
-        "/",
+        "/api/v1",
         response_model=RootResponse,
         tags=["salud"],
         summary="Información básica del servicio",
@@ -87,6 +92,17 @@ def create_app() -> FastAPI:
             servicio=SERVICE_NAME,
             version=SERVICE_VERSION,
             docs="/docs",
+        )
+
+    # Sirve el SPA compilado (frontend/dist) desde el CDN de Vercel. Las rutas
+    # de la API siempre tienen prioridad sobre los archivos estáticos.
+    frontend_dist = PROJECT_ROOT / "frontend" / "dist"
+    if frontend_dist.is_dir():
+        app.frontend(
+            "/",
+            directory=frontend_dist,
+            fallback="index.html",
+            check_dir=False,
         )
 
     return app
