@@ -8,16 +8,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.config import (
+from backend.app.core.config import (
     PROJECT_ROOT,
     SERVICE_NAME,
     SERVICE_VERSION,
     get_settings,
 )
-from app.core.database import engine
-from app.core.responses import UTF8JSONResponse
-from app.routers import alertas, health
-from app.schemas.common import RootResponse
+from backend.app.core.database import engine
+from backend.app.core.responses import UTF8JSONResponse
+from backend.app.routers import alertas, health
+from backend.app.schemas.common import RootResponse
 
 logger = logging.getLogger(__name__)
 
