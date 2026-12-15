@@ -6,7 +6,7 @@ Proyecto Neon: `green-poetry-55423355` (rama `production`, base `neondb`).
 Tablas:
 
 - `public.attended_attention`: alertas con registro de atención (`atendido_por`, `fecha_atencion`).
-- `public.peding_attention`: alertas pendientes asignadas (`asignado`). El nombre tiene el typo original de la fuente.
+- `public.pending_attention`: alertas pendientes asignadas (`asignado`).
 
 La consulta base acordada con el usuario es:
 
@@ -17,7 +17,7 @@ SELECT
     a.ruta, a.fecha_atencion, a.atendido_por,
     CASE WHEN p.placa IS NOT NULL THEN 'Pendiente' ELSE 'Atendida' END AS estado_atencion
 FROM public.attended_attention a
-LEFT JOIN public.peding_attention p
+LEFT JOIN public.pending_attention p
     ON a.placa = p.placa
     AND a.evento = p.evento
     AND a.fecha_alerta = p.fecha_alerta;
@@ -25,15 +25,15 @@ LEFT JOIN public.peding_attention p
 
 ## 2. Reglas de negocio acordadas
 
-Para evitar duplicados por llaves repetidas en `peding_attention`, el cruce se hace contra
-`peding_attention` agrupada por `(placa, evento, fecha_alerta)` usando `MIN(asignado)`.
+Para evitar duplicados por llaves repetidas en `pending_attention`, el cruce se hace contra
+`pending_attention` agrupada por `(placa, evento, fecha_alerta)` usando `MIN(asignado)`.
 
 ### 2.1 Universo consolidado de alertas
 
 El universo del dashboard incluye:
 
 1. **Alertas con registro en `attended_attention`** (cruce LEFT JOIN con pendientes agrupadas).
-2. **Alertas que solo están en `peding_attention`** (no existen en `attended_attention` por
+2. **Alertas que solo están en `pending_attention`** (no existen en `attended_attention` por
    `placa + evento + fecha_alerta`). Se cuentan como alertas recibidas y pendientes.
 
 Para cada alerta consolidada:

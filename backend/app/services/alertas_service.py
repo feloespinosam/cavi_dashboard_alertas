@@ -23,7 +23,7 @@ REGLA_FUERA_DE_TURNO = (
     "y no cuenta como fuera de turno."
 )
 
-# `peding_attention` se agrupa por sus tres columnas clave para evitar fan-out
+# `pending_attention` se agrupa por sus tres columnas clave para evitar fan-out
 # en el LEFT JOIN con `attended_attention`, usando MIN(asignado).
 _PENDING_GROUPED_CTE = """
 pendientes_agrupadas AS (
@@ -32,14 +32,14 @@ pendientes_agrupadas AS (
         evento,
         fecha_alerta,
         MIN(asignado) AS asignado
-    FROM public.peding_attention
+    FROM public.pending_attention
     GROUP BY placa, evento, fecha_alerta
 )
 """
 
 # Universo consolidado:
 #   1. Todas las filas de attended_attention con LEFT JOIN a pendientes agrupadas.
-#   2. Todas las filas de peding_attention sin coincidencia en attended_attention
+#   2. Todas las filas de pending_attention sin coincidencia en attended_attention
 #      por placa + evento + fecha_alerta, contadas como pendientes.
 _UNIVERSE_CTE = """
 universo AS (
@@ -66,7 +66,7 @@ universo AS (
         p.asignado AS empleado_asignado,
         'Pendiente' AS estado_atencion,
         p.fecha_alerta
-    FROM public.peding_attention p
+    FROM public.pending_attention p
     WHERE NOT EXISTS (
         SELECT 1
         FROM public.attended_attention a
