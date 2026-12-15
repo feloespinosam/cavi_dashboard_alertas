@@ -5,7 +5,7 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.schemas.alertas import (
+from backend.app.schemas.alertas import (
     AgrupacionFueraDeTurno,
     AlertasFueraDeTurnoResponse,
     AlertasPorEmpleadoResponse,

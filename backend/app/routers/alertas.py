@@ -3,12 +3,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import get_session
-from app.schemas.alertas import (
+from backend.app.core.database import get_session
+from backend.app.schemas.alertas import (
     AlertasFueraDeTurnoResponse,
     AlertasPorEmpleadoResponse,
 )
-from app.services import alertas_service
+from backend.app.services import alertas_service
 
 router = APIRouter(tags=["alertas"])
 

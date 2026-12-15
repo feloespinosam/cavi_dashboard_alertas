@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.pool import NullPool
 
-from app.core.config import Settings, get_settings
+from backend.app.core.config import Settings, get_settings
 
 _INCOMPATIBLE_QUERY_PARAMS = ("sslmode", "channel_binding", "ssl")
 

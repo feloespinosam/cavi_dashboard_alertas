@@ -4,8 +4,8 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import get_session, ping_database
-from app.schemas.common import ErrorResponse, HealthResponse
+from backend.app.core.database import get_session, ping_database
+from backend.app.schemas.common import ErrorResponse, HealthResponse
 
 logger = logging.getLogger(__name__)
 
