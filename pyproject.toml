@@ -1,4 +1,21 @@
+[project]
+name = "alteras-dashboard-api"
+version = "1.0.0"
+description = "API de solo lectura para el dashboard de alertas."
+requires-python = ">=3.12"
+# Vercel instala las dependencias desde este archivo (tiene prioridad sobre
+# requirements.txt). Mantener sincronizado con requirements.txt.
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn[standard]==0.57.0",
+    "SQLAlchemy[asyncio]==2.1.10",
+    "asyncpg==0.32.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "python-dotenv==1.2.4",
+]
+
 [tool.vercel]
-# Entrypoint de la API: Vercel solo autodetecta en la raíz y en src/app,
-# así que le indicamos el módulo dentro de backend/.
+# Vercel solo autodetecta entrypoints en la raíz y en src/app, así que le
+# indicamos el módulo ubicado dentro de backend/.
 entrypoint = "backend.index:app"
