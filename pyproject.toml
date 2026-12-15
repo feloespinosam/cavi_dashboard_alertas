@@ -1,0 +1,4 @@
+[tool.vercel]
+# Entrypoint de la API: Vercel solo autodetecta en la raíz y en src/app,
+# así que le indicamos el módulo dentro de backend/.
+entrypoint = "backend.index:app"
